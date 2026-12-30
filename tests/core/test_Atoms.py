@@ -40,6 +40,18 @@ class Test_Atoms:
         assert atoms.charge[0] == 1
         assert atoms.charge[1] == -1
 
+    def test_pos_float(self):
+        # Integer positions are stored as floats, so later values are not truncated
+        atoms = am.Atoms(pos=[[0, 0, 0], [1, 1, 1]])
+        assert atoms.pos.dtype == np.dtype('float64')
+        atoms.pos = atoms.pos + 0.3
+        assert np.allclose(atoms.pos, [[0.3, 0.3, 0.3], [1.3, 1.3, 1.3]])
+
+        # float64 arrays are still used directly without making a copy
+        pos = np.array([[0.0, 0.0, 0.0], [0.5, 0.5, 0.5]])
+        atoms = am.Atoms(pos=pos)
+        assert atoms.pos is pos
+
     def test_df(self):
         atoms = self.build_example()
         df = atoms.df()

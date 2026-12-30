@@ -173,7 +173,7 @@ class Atoms(object):
         
         # Check pos parameter values
         if pos is not None:
-            pos = np.asarray(pos)
+            pos = np.asarray(pos, dtype='float64')
             
             # Handle single pos
             if pos.ndim == 1:
